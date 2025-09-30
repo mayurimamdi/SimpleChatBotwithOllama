@@ -1,0 +1,56 @@
+(.venv) mayurimamdi@Mayuris-MacBook-Air rag-duo % source .venv/bin/activate
+python -m pip install ollama
+
+Requirement already satisfied: ollama in ./.venv/lib/python3.13/site-packages (0.6.0)
+Requirement already satisfied: httpx>=0.27 in ./.venv/lib/python3.13/site-packages (from ollama) (0.28.1)
+Requirement already satisfied: pydantic>=2.9 in ./.venv/lib/python3.13/site-packages (from ollama) (2.11.9)
+Requirement already satisfied: anyio in ./.venv/lib/python3.13/site-packages (from httpx>=0.27->ollama) (4.11.0)
+Requirement already satisfied: certifi in ./.venv/lib/python3.13/site-packages (from httpx>=0.27->ollama) (2025.8.3)
+Requirement already satisfied: httpcore==1.* in ./.venv/lib/python3.13/site-packages (from httpx>=0.27->ollama) (1.0.9)
+Requirement already satisfied: idna in ./.venv/lib/python3.13/site-packages (from httpx>=0.27->ollama) (3.10)
+Requirement already satisfied: h11>=0.16 in ./.venv/lib/python3.13/site-packages (from httpcore==1.*->httpx>=0.27->ollama) (0.16.0)
+Requirement already satisfied: annotated-types>=0.6.0 in ./.venv/lib/python3.13/site-packages (from pydantic>=2.9->ollama) (0.7.0)
+Requirement already satisfied: pydantic-core==2.33.2 in ./.venv/lib/python3.13/site-packages (from pydantic>=2.9->ollama) (2.33.2)
+Requirement already satisfied: typing-extensions>=4.12.2 in ./.venv/lib/python3.13/site-packages (from pydantic>=2.9->ollama) (4.15.0)
+Requirement already satisfied: typing-inspection>=0.4.0 in ./.venv/lib/python3.13/site-packages (from pydantic>=2.9->ollama) (0.4.1)
+Requirement already satisfied: sniffio>=1.1 in ./.venv/lib/python3.13/site-packages (from anyio->httpx>=0.27->ollama) (1.3.1)
+(.venv) mayurimamdi@Mayuris-MacBook-Air rag-duo % >....                         
+            print("\n(No sources)")
+            continue
+
+        try:
+            answer = ollama_synthesize(q, nodes)
+            print("\nA:", answer if answer else "(empty response)")
+        except Exception as e:
+            print("\n⚠️ Ollama synthesis failed; showing retrieval-only results.")
+            print(f"   Reason: {type(e).__name__}: {e}")
+            print("\nA (retrieval-only): top matches below")
+
+        print("\nSources:")
+        for i, n in enumerate(nodes[:4], 1):
+            meta = n.metadata or {}
+            src = meta.get("file_path") or meta.get("filename") or meta.get("source") or "?"
+            print(f" {i}. {src}")
+
+if __name__ == "__main__":
+    main()
+PY
+
+(.venv) mayurimamdi@Mayuris-MacBook-Air rag-duo % rm -rf .storage
+export OLLAMA_MODEL="llama3.1:8b"
+python llamaindex_app.py
+# When prompted:
+# Q: What does the refund policy say?
+
+📚 Building index from data/ ...
+✅ Index built & persisted.
+
+Ask me anything about your docs (type 'exit' to quit).
+
+Q: What does the refund policy say?
+
+A: According to the refund policy, you can request a refund within 30 days ([1]). There is no additional information about the refund process or any specific conditions.
+
+Sources:
+ 1. /Users/mayurimamdi/rag-duo/data/sample.txt
+ 2. /Users/mayurimamdi/rag-duo/data/notes.txt
